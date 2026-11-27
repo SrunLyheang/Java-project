@@ -89,10 +89,14 @@ public class Main{
 
         // If it is not optional
         // Don't permit empty even if they declared that way
-        if (!record.isOptional()) {
-          if (var.isEmpty()) {
+        if (record.isOptional()) {
+          if (!var.isEmpty()) {
             System.out.println(v + " cannot be empty!");
             continue;
+          } else {
+            variables.add(v);
+            results.add(var);
+            break;
           }
         }
 

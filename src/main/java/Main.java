@@ -183,7 +183,7 @@ public class Main {
     }
 
     Path CSVPath = null;
-    if (!args[2].isBlank()) {
+    if (args.length > 2 && !args[2].isBlank()) {
       CSVPath = Path.of(args[2]);
 
       if (!Files.isRegularFile(CSVPath)) {

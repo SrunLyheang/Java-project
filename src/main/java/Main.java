@@ -6,9 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class Main{
+public class Main {
 
-  private static List<String> BatchRecord(List<EvaluateTOML.RecordInputs> recordInputs, Path HTMLPath, Path CSVPath) throws java.io.IOException {
+  private static List<String> BatchRecord(List<EvaluateTOML.RecordInputs> recordInputs, Path HTMLPath, Path CSVPath) throws Exception {
     List<String> combineStrings = new ArrayList<>();
 
     // for building each HTML
@@ -161,7 +161,7 @@ public class Main{
     return html;
   }
 
-  public static void main(String[] args) throws java.io.IOException {
+  public static void main(String[] args) throws java.io.IOException, Exception {
 
     // Check for arguments
     if (args.length < 2) {
@@ -208,30 +208,28 @@ public class Main{
     // there is an error!
     if (html.isEmpty()) return;
 
-    for (String f : html) {
-      Path outputDir = Path.of(System.getProperty("user.home"), "Desktop");
-      Files.createDirectories(outputDir); //make sure desktop exist before sending the file
+    Path outputDir = Path.of(System.getProperty("user.home"), "Desktop");
+    Files.createDirectories(outputDir); //make sure desktop exist before sending the file
 
-      Path outputPath = outputDir.resolve("certificate.pdf");
-      int n = 1;
-      while (Files.exists(outputPath)) { // don't overwrite an existing certificate, add a number instead
-        n++;
-        outputPath = outputDir.resolve("certificate-" + n + ".pdf");
-      }
-
-      // Use the system PATH if the execution fail
-      // MUST have chrome or chromium installed!
-      // the PATH name MUST be CHROMIUM_PATH that points to chromium!
-      String chromePath = System.getenv("CHROMIUM_PATH");
-      BrowserType.LaunchOptions opts = new BrowserType.LaunchOptions();
-
-      if (chromePath != null && !chromePath.isBlank()) {
-        opts.setExecutablePath(Path.of(chromePath));
-      };
-
-      // Render the HTML in headless Chromium and print it to PDF
-      PDFGenerator.generate(f, outputPath, opts);
+    Path outputPath = outputDir.resolve("certificate.pdf");
+    int n = 1;
+    while (Files.exists(outputPath)) { // don't overwrite an existing certificate, add a number instead
+      n++;
+      outputPath = outputDir.resolve("certificate-" + n + ".pdf");
     }
+
+    // Use the system PATH if the execution fail
+    // MUST have chrome or chromium installed!
+    // the PATH name MUST be CHROMIUM_PATH that points to chromium!
+    String chromePath = System.getenv("CHROMIUM_PATH");
+    BrowserType.LaunchOptions opts = new BrowserType.LaunchOptions();
+
+    if (chromePath != null && !chromePath.isBlank()) {
+      opts.setExecutablePath(Path.of(chromePath));
+    };
+
+    // Render the HTML in headless Chromium and print it to PDF
+    PDFGenerator.generate(html, outputDir, opts);
   }
 }
 

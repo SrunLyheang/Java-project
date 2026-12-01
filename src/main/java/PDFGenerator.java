@@ -5,6 +5,12 @@
  *  Output: None
  */
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserType;
@@ -13,7 +19,7 @@ import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.LoadState;
 
 public class PDFGenerator {
-  static void generate(String html, Path outputPath, BrowserType.LaunchOptions opts) {
+  private static void savedPDF(String html, Path outputPath, BrowserType.LaunchOptions opts) throws Exception {
     try (
         Playwright playwright = Playwright.create();
         Browser browser = playwright.chromium().launch(opts);
@@ -31,6 +37,41 @@ public class PDFGenerator {
     }
 
     System.out.println("Saved to " + outputPath);
+  }
+
+  public static void generate(List<String> html, Path outputDir, BrowserType.LaunchOptions opts) throws Exception {
+    // very cool but very dangerous fast :)
+    int threads = Math.min(Runtime.getRuntime().availableProcessors(), 4);
+    ExecutorService executer = Executors.newFixedThreadPool(threads);
+
+    try {
+      List<Callable<Void>> tasks = new ArrayList<>();
+
+      for (int i = 0; i < html.size(); i++) {
+        final String htmlContent = html.get(i);
+        final int index = i + 1;
+
+        final Path outputPath = outputDir.resolve("certificate_" + index + ".pdf");
+
+        tasks.add(() -> {
+          savedPDF(htmlContent, outputPath, opts);
+
+          return null;
+        });
+      }
+
+      List<Future<Void>> features = executer.invokeAll(tasks);
+
+      for (Future<Void> future : features) {
+        future.get();
+      }
+    } finally {
+      executer.shutdown();
+    }
+  }
+
+  public static void generate(String html, Path outputPath, BrowserType.LaunchOptions opts) throws Exception {
+    savedPDF(html, outputPath, opts);
   }
 }
 

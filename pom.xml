@@ -10,6 +10,7 @@
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <exec.mainClass>com.example.Main</exec.mainClass>
     </properties>
 
     <dependencies>
@@ -24,6 +25,11 @@
           <artifactId>tomlj</artifactId>
           <version>2.2.0</version>
         </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-csv</artifactId>
+            <version>1.14.1</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -33,11 +39,12 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>Main</mainClass>
+                    <mainClass>${exec.mainClass}</mainClass>
                     <!-- just make this file exist with the most basic stuff -->
                     <arguments>
                       <argument>src/resource/index.html</argument>
                       <argument>dummy.toml</argument>
+                      <argument>data.csv</argument>
                     </arguments>
                 </configuration>
             </plugin>

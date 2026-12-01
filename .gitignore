@@ -16,3 +16,6 @@ Tasks.md
 test*
 Test*
 
+# No python!
+*.py
+

@@ -3,7 +3,6 @@
 
 [[input]]
 variable = "{{fullName}}"
-regex = "^[A-Z][a-z]+(\\s[A-Z][a-z]+)*$"
 
   [[input.test]]
   cases = ["Jonh", "Cena", "What Da"]

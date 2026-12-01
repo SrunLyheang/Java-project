@@ -1,3 +1,16 @@
+/**
+ * This file is responsible to check if a TOML config is valid!
+ * It'll check the variable declaration in the TOML and in HTML,
+ * and others if declared.
+ * If the configurate contain tests, the function shall do the
+ * tests based on the current config and returns an error if failed.
+ *
+ * Exposed:
+ *  isValidDateFormat -- Checks if a date is possible
+ *  RecordInputs      -- The record of the return of the evaluate
+ *  evaluate          -- The main checker!
+ */
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;

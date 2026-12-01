@@ -229,7 +229,9 @@ public class Main {
     };
 
     // Render the HTML in headless Chromium and print it to PDF
-    PDFGenerator.generate(html, outputDir, opts);
+
+    if (html.size() > 1) PDFGenerator.generate(html, outputDir, opts);
+    else PDFGenerator.generate(html.get(0), outputPath, opts);
   }
 }
 

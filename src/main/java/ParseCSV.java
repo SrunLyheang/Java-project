@@ -1,3 +1,12 @@
+/**
+ * evaluate:
+ *   This file is responsible to check the csv
+ *   Returns false upon failed with the message,
+ *   however, the program is able to continue!
+ * parse:
+ *   After which, you can get the values of each
+ *   header's column as a List<String>
+ */
 import org.apache.commons.csv.*;
 
 import java.io.IOException;

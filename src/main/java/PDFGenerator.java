@@ -4,6 +4,7 @@
  *  Input: String html, Path outputPath, BrowserType.LaunchOptions opts
  *  Output: None
  */
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,11 +48,17 @@ public class PDFGenerator {
     try {
       List<Callable<Void>> tasks = new ArrayList<>();
 
+      int index = 0;
       for (int i = 0; i < html.size(); i++) {
         final String htmlContent = html.get(i);
-        final int index = i + 1;
 
-        final Path outputPath = outputDir.resolve("certificate_" + index + ".pdf");
+        // names are picked here, before threads start, and skip files that already exist
+        Path candidate;
+        do {
+          index++;
+          candidate = outputDir.resolve("certificate_" + index + ".pdf");
+        } while (Files.exists(candidate));
+        final Path outputPath = candidate;
 
         tasks.add(() -> {
           savedPDF(htmlContent, outputPath, opts);

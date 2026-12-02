@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
+  // one shared Scanner, closing System.in would break the menu loop
+  private static final Scanner getInput = new Scanner(System.in);
 
   private static List<String> BatchRecord(List<EvaluateTOML.RecordInputs> recordInputs, Path HTMLPath, Path CSVPath) throws Exception {
     List<String> combineStrings = new ArrayList<>();
@@ -30,70 +32,53 @@ public class Main {
     // loop through each inputs and add 1, 1 respectively
     // PEAK problem solving skills
     for (List<String> CSVList : CSVLists) {
-      int maxSize = CSVList.size();
+      for (int i = 0; i < recordInputs.size(); i++) {
+        String value = CSVList.get(i);
+        EvaluateTOML.RecordInputs input = recordInputs.get(i);
 
-      int counter = 0;
-      while (counter < maxSize) {
-        for (EvaluateTOML.RecordInputs input: recordInputs) {
-          String value = CSVList.get(counter);
+        String v = input.input();
+        String regex = input.regex();
+        boolean isOptional = input.isOptional();
+        String[] st = input.type().split(" ");
+        String t = st[0];
+        String f = null;
+        if (st.length > 1) f = st[1];
 
-          String v = input.input();
-          String regex = input.regex();
-          boolean isOptional = input.isOptional();
-          String[] st = input.type().split(" ");
-          String t = st[0];
-          String f = null;
-          if (st.length > 1) f = st[1];
-
-          try {
-            if (value.isEmpty() && isOptional) {
-              variables.add(v);
-              results.add(value);
-            } else if (value.isEmpty()) {
-              // the first error
-              throw new AssertionError(value + " cannot be Empty defined by " + v);
-            }
-
-            if (value.matches(regex)) {
-              if (t.equals("date")) {
-                Boolean hasCorrectFormat = EvaluateTOML.isValidDateFormat(f, value);
-
-                if (!hasCorrectFormat) {
-                  // the second error
-                  throw new AssertionError("Invalid date " + value + "in " + v + " !");
-                }
+        try {
+          if (value.isEmpty() && isOptional) {
+            variables.add(v);
+            results.add(value);
+          } else if (value.isEmpty()) {
+            throw new AssertionError(value + " cannot be Empty defined by " + v);
+          } else if (value.matches(regex)) {
+            if (t.equals("date")) {
+              Boolean hasCorrectFormat = EvaluateTOML.isValidDateFormat(f, value);
+              if (!hasCorrectFormat) {
+                throw new AssertionError("Invalid date " + value + "in " + v + " !");
               }
-              variables.add(v);
-              results.add(value);
-            } else {
-              throw new AssertionError("The pattern mismatches for " + value + " against " + v);
             }
-
-            counter += 1;
-          } catch (AssertionError e) {
-            System.out.println(e.getMessage());
-
-            // fail once, fail the entire thing!
-            combineStrings.clear();
-            return combineStrings;
+            variables.add(v);
+            results.add(value);
+          } else {
+            throw new AssertionError("The pattern mismatches for " + value + " against " + v);
           }
+        } catch (AssertionError e) {
+          System.out.println(e.getMessage());
+          combineStrings.clear();
+          return combineStrings;
         }
-
-        String html = ConvertHTML.convertToHTML(variables, results, HTMLPath);
-
-        combineStrings.add(html);
-
-        variables.clear();
-        results.clear();
       }
+
+      String html = ConvertHTML.convertToHTML(variables, results, HTMLPath);
+      combineStrings.add(html);
+      variables.clear();
+      results.clear();
     }
 
     return combineStrings;
   }
 
   private static String SingleRecord(List<EvaluateTOML.RecordInputs> recordInputs, Path HTMLPath) throws java.io.IOException {
-    Scanner getInput = new Scanner(System.in);
-
     List<String> variables = new ArrayList<>();
     List<String> results = new ArrayList<>();
     for (EvaluateTOML.RecordInputs record : recordInputs) {
@@ -154,8 +139,6 @@ public class Main {
       }
     }
 
-    getInput.close();
-
     String html = ConvertHTML.convertToHTML(variables, results, HTMLPath);
 
     return html;
@@ -192,24 +175,81 @@ public class Main {
       }
     }
 
+    // CSV from the arguments becomes the default for batch
+    String defaultCSV = "";
+    if (CSVPath != null) defaultCSV = CSVPath.toString();
+
     List<EvaluateTOML.RecordInputs> recordInputs = EvaluateTOML.evaluate(TOMLPath, HTMLPath);
 
     // If it has null
     // We know it has failed the test, so don't run the code
     if (recordInputs.contains(null)) return;
 
-    List<String> html = new ArrayList<>();
-    if (CSVPath == null) {
-      html.add(SingleRecord(recordInputs, HTMLPath));
+    String choice;
+    do {
+      System.out.println();
+      System.out.println("=======================================");
+      System.out.println("      PDF ENGINE - Certificate Maker");
+      System.out.println("=======================================");
+      System.out.println("  1. Generate one certificate");
+      System.out.println("  2. Batch generate from CSV");
+      System.out.println("  3. Exit");
+      System.out.println("---------------------------------------");
+      System.out.print("Choose: ");
+      if (!getInput.hasNextLine()) break; // stdin closed (EOF): exit instead of NoSuchElementException
+      choice = getInput.nextLine().trim();
+
+      // Run what the user picked.
+      // try/catch: if something fails, show the error and go back to the menu
+      try {
+        switch (choice) {
+          case "1" -> generateOne(recordInputs, HTMLPath);
+          case "2" -> generateBatch(recordInputs, HTMLPath, defaultCSV);
+          case "3" -> System.out.println("Bye!");
+          default -> System.out.println("Invalid choice, pick 1, 2 or 3.");
+        }
+      } catch (Exception e) {
+        System.out.println("Error: " + e.getMessage());
+      }
+    } while (!choice.equals("3"));
+  }
+
+  // Menu option 1: ask for each value, then make one PDF
+  private static void generateOne(List<EvaluateTOML.RecordInputs> recordInputs, Path HTMLPath) throws Exception {
+    String html = SingleRecord(recordInputs, HTMLPath);
+
+    List<String> htmlList = new ArrayList<>();
+    htmlList.add(html);
+    savePDFs(htmlList);
+  }
+
+  // Menu option 2: ask for a CSV file, then make one PDF per row
+  private static void generateBatch(List<EvaluateTOML.RecordInputs> recordInputs, Path HTMLPath, String defaultCSV) throws Exception {
+    if (defaultCSV.isBlank()) {
+      System.out.print("CSV path: ");
     } else {
-      html = BatchRecord(recordInputs, HTMLPath, CSVPath);
+      System.out.print("CSV path (press Enter for " + defaultCSV + "): ");
     }
 
+    String csv = getInput.nextLine().trim();
+    if (csv.isEmpty()) csv = defaultCSV; // pressed Enter = use the default
+
+    if (csv.isEmpty() || !Files.isRegularFile(Path.of(csv))) {
+      System.out.println("CSV file path does not exist!");
+      return;
+    }
+
+    List<String> htmlList = BatchRecord(recordInputs, HTMLPath, Path.of(csv));
+    savePDFs(htmlList);
+  }
+
+  // The original output code from main, moved here so both menu options can use it
+  private static void savePDFs(List<String> html) throws Exception {
     // there is an error!
     if (html.isEmpty()) return;
 
-    Path outputDir = Path.of(System.getProperty("user.home"), "Desktop");
-    Files.createDirectories(outputDir); //make sure desktop exist before sending the file
+    Path outputDir = Path.of(System.getProperty("user.home"), "Desktop", "certificates");
+    Files.createDirectories(outputDir); // creates Desktop/certificates if it isn't there yet
 
     Path outputPath = outputDir.resolve("certificate.pdf");
     int n = 1;
@@ -230,8 +270,12 @@ public class Main {
 
     // Render the HTML in headless Chromium and print it to PDF
 
-    if (html.size() > 1) PDFGenerator.generate(html, outputDir, opts);
-    else PDFGenerator.generate(html.get(0), outputPath, opts);
+    if (html.size() > 1) {
+      PDFGenerator.generate(html, outputDir, opts);
+      System.out.println("Done! " + html.size() + " certificates saved in: " + outputDir);
+    } else {
+      PDFGenerator.generate(html.get(0), outputPath, opts);
+      System.out.println("Done! Certificate saved at: " + outputPath);
+    }
   }
 }
-

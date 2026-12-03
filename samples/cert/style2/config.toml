@@ -1,0 +1,15 @@
+[[input]]
+variable = "{{name}}"
+
+[[input]]
+variable = "{{subject}}"
+regex = "^(Writing|Spelling|Speaking)$"
+
+[[input]]
+variable = "{{date}}"
+type = "date MMM/dd, uuuu"
+
+  [[input.test]]
+  cases = ["Oct/12, 2026", "Jan/09, 2024", "12/12, 2022"]
+  result = [true, true, false]
+

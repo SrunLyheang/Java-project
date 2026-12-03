@@ -103,7 +103,7 @@ public class EvaluateTOML {
 
         String variable = items.getString("variable");
         String variableRegex = "^\\{\\{(\\w+)\\}\\}$";
-        if (variable == null) throw new AssertionError("Variable must exist!");
+        if (variable == null) throw new AssertionError("Variable must exist! Error at " + i);
         Boolean hasPlaceholder = variable.matches(variableRegex);
         if (!hasPlaceholder) throw new AssertionError("Variables should be in {{name}} only! Error at input " + i);
         if (!htmlContents.contains(variable)) throw new AssertionError("Variable doesn't exist in HTML! Error at input " + i);
@@ -117,7 +117,7 @@ public class EvaluateTOML {
         if (!isValidRegex(regex)) throw new AssertionError("Invalid Regex! Error at input " + i);
 
         String type = items.getString("type", () -> "string");
-        String[] typeArray = type.split(" ");
+        String[] typeArray = type.split(" ", 2);
 
         // support only string and date {format}
         if (typeArray.length == 1 && !type.equals("string")) throw new AssertionError("Invalid type! Error at input " + i);
@@ -153,7 +153,7 @@ public class EvaluateTOML {
           for (int j = 0; j < c.size(); j++) {
             // evaluate this if the first one is true
             if (type.contains("date")) {
-              String[] a = type.split(" ");
+              String[] a = type.split(" ", 2);
 
               Boolean checkFormat = isValidDateFormat(a[1], c.get(j));
 

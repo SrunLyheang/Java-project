@@ -39,7 +39,7 @@ public class Main {
         String v = input.input();
         String regex = input.regex();
         boolean isOptional = input.isOptional();
-        String[] st = input.type().split(" ");
+        String[] st = input.type().split(" ", 2);
         String t = st[0];
         String f = null;
         if (st.length > 1) f = st[1];
@@ -87,7 +87,7 @@ public class Main {
 
         // These are type checks
         // if the type is date then we'll do more stuff
-        String[] st = record.type().split(" ");
+        String[] st = record.type().split(" ", 2);
         String t = st[0];
         String f = null;
         if (st.length > 1) f = st[1];
@@ -279,3 +279,4 @@ public class Main {
     }
   }
 }
+

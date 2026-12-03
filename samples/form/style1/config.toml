@@ -1,0 +1,15 @@
+[[input]]
+variable = "{{first_name}}"
+
+[[input]]
+variable = "{{given_name}}"
+
+[[input]]
+variable = "{{gender}}"
+
+[[input]]
+variable = "{{age}}"
+
+[[input]]
+variable = "{{occupation}}"
+

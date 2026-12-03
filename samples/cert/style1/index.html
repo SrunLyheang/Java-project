@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Certificate of Achievement – {{name}}</title>
+<style>
+  :root {
+    --navy-800: #101f45;
+    --navy-900: #0a1530;
+    --gold: #d4af37;
+    --gold-light: #f1d97a;
+    --ink: #e8ecf7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Page is exactly the size of the certificate */
+  html, body {
+    width: 960px;
+    height: 679px;
+    background: var(--navy-900);
+  }
+
+  .certificate {
+    position: relative;
+    width: 960px;
+    height: 679px;
+    padding: 48px 64px;
+    background: linear-gradient(160deg, var(--navy-800), var(--navy-900));
+    border: 3px solid var(--gold);
+    outline: 1px solid var(--gold);
+    outline-offset: -14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+  }
+
+  .medal  { position: absolute; left: 56px;  bottom: 40px; width: 120px; }
+  .scroll { position: absolute; right: 56px; bottom: 40px; width: 110px; }
+
+  h1 {
+    font-size: 3rem;
+    font-weight: normal;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+  }
+
+  .subtitle {
+    margin-top: 8px;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #aab6d6;
+  }
+
+  .name {
+    margin: 28px 0 8px;
+    padding: 0 32px 8px;
+    font-size: 3.2rem;
+    font-style: italic;
+    color: #ffffff;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .text {
+    max-width: 520px;
+    margin-top: 16px;
+    line-height: 1.6;
+    font-size: 1.05rem;
+    color: #c5cee6;
+  }
+
+  .date {
+    margin-top: 28px;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+  }
+
+  @page { size: 960px 679px; margin: 0; }
+  @media print {
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+  <main class="certificate">
+
+    <!-- Medal -->
+    <svg class="medal" viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Medal">
+      <defs>
+        <radialGradient id="goldGrad" cx="35%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#fff2b0"/>
+          <stop offset="0.5" stop-color="#d4af37"/>
+          <stop offset="1" stop-color="#8a6a12"/>
+        </radialGradient>
+      </defs>
+      <polygon points="30,0 62,0 78,70 50,70" fill="#c0392b"/>
+      <polygon points="58,0 90,0 70,70 42,70" fill="#e74c3c"/>
+      <circle cx="60" cy="108" r="46" fill="url(#goldGrad)" stroke="#8a6a12" stroke-width="2"/>
+      <circle cx="60" cy="108" r="36" fill="none" stroke="#8a6a12" stroke-width="1.5"/>
+      <polygon points="60,84 66,100 83,100 69,110 75,127 60,117 45,127 51,110 37,100 54,100"
+               fill="#fff2b0" stroke="#8a6a12" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+
+    <!-- Content -->
+    <h1>Certificate of Achievement</h1>
+    <p class="subtitle">This certificate is proudly presented to</p>
+    <p class="name">{{name}}</p>
+    <p class="text">In recognition of outstanding dedication, effort, and accomplishment.</p>
+    <p class="date">{{date}}</p>
+
+    <!-- Rolled paper with red bow -->
+    <svg class="scroll" viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rolled certificate tied with a red ribbon">
+      <g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <!-- sheet body -->
+        <path d="M30 28 L30 138 M92 28 L92 140" fill="none"/>
+        <rect x="30" y="28" width="62" height="112" fill="#fff" stroke="none"/>
+        <path d="M30 28 L30 138 M92 28 L92 140" fill="none"/>
+        <!-- top roll -->
+        <path d="M28 30 C28 14 40 10 58 10 C80 10 94 16 92 30 C90 38 70 38 58 36 C44 34 32 36 28 30 Z" fill="#fff"/>
+        <path d="M44 22 C46 14 66 14 70 22 C72 28 58 30 50 28" fill="#eee"/>
+        <!-- bottom roll -->
+        <path d="M30 136 C30 160 92 160 92 138 C92 128 30 126 30 136 Z" fill="#fff"/>
+        <path d="M44 140 C52 148 76 148 82 140" fill="none"/>
+        </g>
+      <!-- ribbon band -->
+      <path d="M29 76 C50 82 72 82 93 76 L93 92 C72 98 50 98 29 92 Z"
+            fill="#e0242c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- bow tails -->
+      <path d="M52 86 L36 118 L46 114 L48 124 L60 92 Z"
+            fill="#e0242c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M56 88 L68 122 L74 112 L82 116 L64 86 Z"
+            fill="#e0242c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- bow loops -->
+      <path d="M56 86 C42 62 20 70 28 84 C34 92 48 90 56 86 Z"
+            fill="#e0242c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M58 86 C66 62 90 64 84 80 C80 90 66 90 58 86 Z"
+            fill="#e0242c" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- knot -->
+      <ellipse cx="57" cy="87" rx="6" ry="7" fill="#e0242c" stroke="#111" stroke-width="2.5"/>
+    </svg>
+
+  </main>
+</body>
+</html>

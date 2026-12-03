@@ -9,7 +9,7 @@ This is a java project with 3 members:
 
 To run the code:
 ```sh
-mvn exec:java -Dexec.args="<your-html-path> <your-toml-path>"
+mvn exec:java -Dexec.args="<your-html-path> <your-toml-path> <your-csv-path>[OPTIONAL]"
 ```
 
 To get help with configurations, refer to [Configurations](#Creating-your-own-TOML)
@@ -52,7 +52,7 @@ optional = true
 
 > [!NOTE]
 > To declare an input variable, make sure it exists in your HTML and it also has {{name}}, etc <br>
-> This configuration is case-sensitive
+> This configuration is case-sensitive.
 
 ### Tables
 - input
@@ -61,17 +61,25 @@ optional = true
 |:----:|:----:|:----:|:----:|:----:|
 |variable|string|none|none|yes|
 |regex|string|".*"|none|no|
-|type|string|"String"|"String" or "date MM/dd, uuuu"|no|
+|type|string|"string"|"string" or "date MM/dd, uuuu"|no|
 |optional|bool|false|none|no|
 
 
 > [!NOTE]
 > If type is date, you can freely switch around the MM, dd, and uuuu (this is year)
 
-- input.test
+- input.test (Optional)
 
 |key|types|default|options|required|
 |:----:|:----:|:----:|:----:|:----:|
 |cases|list|none|none|yes|
 |result|list|none|none|yes|
+
+
+# CSV file
+A CSV file in the arguments allow you to do batch processing.
+
+The program evaluates the CSV field with the TOML then create it one by one.
+
+If the program fail to create one of them, all would fail and an error would occur!
 

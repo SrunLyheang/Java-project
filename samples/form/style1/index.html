@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Personal Information – {{first_name}}</title>
+<style>
+  :root {
+    --brown: #6f4e37;
+    --brown-dark: #3e2c1f;
+    --line: #e4d9cf;
+    --muted: #8c7b6e;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Page is exactly the size of the form box */
+  html, body { width: 520px; background: var(--white); }
+
+  body {
+    font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+    color: var(--brown-dark);
+  }
+
+  .card {
+    width: 520px;
+    padding: 36px;
+    border: 6px double var(--brown);
+  }
+
+  h1 {
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--brown);
+  }
+
+  .intro { margin: 6px 0 28px; color: var(--muted); font-size: 0.95rem; }
+
+  .field { margin-bottom: 20px; }
+  .card > .field:last-child { margin-bottom: 0; }
+
+  .row { display: flex; gap: 16px; }
+  .row .field { flex: 1; min-width: 0; }
+
+  .label {
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--brown);
+  }
+
+  .box {
+    min-height: 44px;
+    padding: 10px 12px;
+    background: var(--white);
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .box p {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: var(--brown-dark);
+    overflow-wrap: anywhere;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Personal Information</h1>
+    <p class="intro">Details for {{first_name}}.</p>
+
+    <div class="row">
+      <div class="field">
+        <p class="label">First name</p>
+        <div class="box"><p>{{first_name}}</p></div>
+      </div>
+      <div class="field">
+        <p class="label">Given name</p>
+        <div class="box"><p>{{given_name}}</p></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <p class="label">Gender</p>
+        <div class="box"><p>{{gender}}</p></div>
+      </div>
+      <div class="field">
+        <p class="label">Age</p>
+        <div class="box"><p>{{age}}</p></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <p class="label">Occupation</p>
+      <div class="box"><p>{{occupation}}</p></div>
+    </div>
+  </div>
+</body>
+</html>
+

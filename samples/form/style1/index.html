@@ -8,7 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <title>Personal Information – {{first_name}}</title>
 <style>
+  /* Paper size: US Letter. For A4 use 210mm / 296.9mm here and "A4" in @page. */
   :root {
+    --page-w: 8.5in;
+    --page-h: 10.99in;   /* a hair under 11in so it never spills onto a 2nd page */
     --brown: #6f4e37;
     --brown-dark: #3e2c1f;
     --line: #e4d9cf;
@@ -16,49 +19,67 @@
     --white: #ffffff;
   }
 
+  @page { size: letter; margin: 0; }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  /* Page is exactly the size of the form box */
-  html, body { width: 520px; background: var(--white); }
+  /* Everything is in rem, and 1rem scales with the page width,
+     so the form fills the whole page at any paper size. */
+  html {
+    font-size: calc(var(--page-w) * 16 / 520);
+    width: var(--page-w);
+    height: var(--page-h);
+    overflow: hidden;
+    background: var(--white);
+  }
 
   body {
+    width: var(--page-w);
+    height: var(--page-h);
     font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
     color: var(--brown-dark);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .card {
-    width: 520px;
-    padding: 36px;
-    border: 6px double var(--brown);
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 2.5rem 2.25rem;
+    border: 0.375rem double var(--brown);
   }
 
-  h1 {
-    font-size: 1.7rem;
-    font-weight: 700;
-    color: var(--brown);
+  h1 { font-size: 1.7rem; font-weight: 700; color: var(--brown); }
+
+  .intro { margin-top: 0.4rem; color: var(--muted); font-size: 0.95rem; }
+
+  /* fields share the remaining height evenly */
+  .fields {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin-top: 1rem;
   }
 
-  .intro { margin: 6px 0 28px; color: var(--muted); font-size: 0.95rem; }
-
-  .field { margin-bottom: 20px; }
-  .card > .field:last-child { margin-bottom: 0; }
-
-  .row { display: flex; gap: 16px; }
+  .row { display: flex; gap: 1rem; }
   .row .field { flex: 1; min-width: 0; }
 
   .label {
-    margin-bottom: 6px;
+    margin-bottom: 0.4rem;
     font-size: 0.85rem;
     font-weight: 500;
     color: var(--brown);
   }
 
   .box {
-    min-height: 44px;
-    padding: 10px 12px;
+    min-height: 2.9rem;
+    padding: 0.65rem 0.75rem;
     background: var(--white);
-    border: 1.5px solid var(--line);
-    border-radius: 8px;
+    border: 0.1rem solid var(--line);
+    border-radius: 0.5rem;
   }
 
   .box p {
@@ -71,36 +92,39 @@
 </head>
 <body>
   <div class="card">
-    <h1>Personal Information</h1>
-    <p class="intro">Details for {{first_name}}.</p>
-
-    <div class="row">
-      <div class="field">
-        <p class="label">First name</p>
-        <div class="box"><p>{{first_name}}</p></div>
-      </div>
-      <div class="field">
-        <p class="label">Given name</p>
-        <div class="box"><p>{{given_name}}</p></div>
-      </div>
+    <div>
+      <h1>Personal Information</h1>
+      <p class="intro">Details for {{first_name}}.</p>
     </div>
 
-    <div class="row">
-      <div class="field">
-        <p class="label">Gender</p>
-        <div class="box"><p>{{gender}}</p></div>
+    <div class="fields">
+      <div class="row">
+        <div class="field">
+          <p class="label">First name</p>
+          <div class="box"><p>{{first_name}}</p></div>
+        </div>
+        <div class="field">
+          <p class="label">Given name</p>
+          <div class="box"><p>{{given_name}}</p></div>
+        </div>
       </div>
-      <div class="field">
-        <p class="label">Age</p>
-        <div class="box"><p>{{age}}</p></div>
-      </div>
-    </div>
 
-    <div class="field">
-      <p class="label">Occupation</p>
-      <div class="box"><p>{{occupation}}</p></div>
+      <div class="row">
+        <div class="field">
+          <p class="label">Gender</p>
+          <div class="box"><p>{{gender}}</p></div>
+        </div>
+        <div class="field">
+          <p class="label">Age</p>
+          <div class="box"><p>{{age}}</p></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <p class="label">Occupation</p>
+        <div class="box"><p>{{occupation}}</p></div>
+      </div>
     </div>
   </div>
 </body>
 </html>
-

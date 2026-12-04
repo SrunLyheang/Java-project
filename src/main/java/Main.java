@@ -248,14 +248,21 @@ public class Main {
     // there is an error!
     if (html.isEmpty()) return;
 
-    Path outputDir = Path.of(System.getProperty("user.home"), "Desktop", "certificates");
+    Path outputDir = Path.of(System.getProperty("user.home"), "Desktop");
     Files.createDirectories(outputDir); // creates Desktop/certificates if it isn't there yet
 
-    Path outputPath = outputDir.resolve("certificate.pdf");
+    Path cDir = outputDir.resolve("certificates");
+    int j = 1;
+    while (Files.exists(cDir)) {
+      j++;
+      cDir = outputDir.resolve("certificates-" + j);
+    };
+
+    Path outputPath = cDir.resolve("certificate.pdf");
     int n = 1;
-    while (Files.exists(outputPath)) { // don't overwrite an existing certificate, add a number instead
+    while (Files.exists(cDir)) { // don't overwrite an existing certificate, add a number instead
       n++;
-      outputPath = outputDir.resolve("certificate-" + n + ".pdf");
+      outputPath = cDir.resolve("certificate-" + n + ".pdf");
     }
 
     // Use the system PATH if the execution fail
@@ -271,8 +278,8 @@ public class Main {
     // Render the HTML in headless Chromium and print it to PDF
 
     if (html.size() > 1) {
-      PDFGenerator.generate(html, outputDir, opts);
-      System.out.println("Done! " + html.size() + " certificates saved in: " + outputDir);
+      PDFGenerator.generate(html, cDir, opts);
+      System.out.println("Done! " + html.size() + " certificates saved in: " + cDir);
     } else {
       PDFGenerator.generate(html.get(0), outputPath, opts);
       System.out.println("Done! Certificate saved at: " + outputPath);

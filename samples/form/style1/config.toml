@@ -6,10 +6,13 @@ variable = "{{given_name}}"
 
 [[input]]
 variable = "{{gender}}"
+regex = "^(ប្រុស|ស្រី|ប្រុស/ស្រី)$"
 
 [[input]]
 variable = "{{age}}"
+regex = "^(\\d{1,2})$"
 
 [[input]]
 variable = "{{occupation}}"
+optional = true
 
